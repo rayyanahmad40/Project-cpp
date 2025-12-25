@@ -1,0 +1,134 @@
+#include <iostream>
+using namespace std;
+
+struct Student
+{
+    int id;
+    string name;
+    float marks[3];
+    float average;
+};
+
+Student students[50];
+int count = 0;
+
+// Function to add a new student
+void addStudent()
+{
+    cout << "\nEnter Student ID: ";
+    cin >> students[count].id;
+
+    cout << "Enter Student Name: ";
+    cin >> students[count].name;
+
+    float sum = 0;
+    for (int i = 0; i < 3; i++)
+    {
+        cout << "Enter marks for subject " << i + 1 << ": ";
+        cin >> students[count].marks[i];
+        sum += students[count].marks[i];
+    }
+
+    students[count].average = sum / 3;
+    count++;
+
+    cout << "Student record added successfully!\n";
+}
+
+// Function to display all students
+void displayStudents()
+{
+    if (count == 0)
+    {
+        cout << "\nNo student records available.\n";
+        return;
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        cout << "\nStudent ID: " << students[i].id;
+        cout << "\nName: " << students[i].name;
+        cout << "\nAverage Marks: " << students[i].average << endl;
+    }
+}
+
+// Function to search student by ID
+void searchStudent()
+{
+    int searchId;
+    cout << "\nEnter Student ID to search: ";
+    cin >> searchId;
+
+    for (int i = 0; i < count; i++)
+    {
+        if (students[i].id == searchId)
+        {
+            cout << "\nStudent Found!";
+            cout << "\nID: " << students[i].id;
+            cout << "\nName: " << students[i].name;
+            cout << "\nAverage Marks: " << students[i].average << endl;
+            return;
+        }
+    }
+    cout << "\nStudent not found.\n";
+}
+
+// Main Function
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n===== Student Management System =====";
+        cout << "\n1. Add Student";
+        cout << "\n2. Display All Students";
+        cout << "\n3. Search Student by ID";
+        cout << "\n4. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            addStudent();
+            break;
+        case 2:
+            displayStudents();
+            break;
+        case 3:
+            searchStudent();
+            break;
+        case 4:
+            cout << "Exiting program...";
+            break;
+        default:
+            cout << "Invalid choice! Try again.";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
+
+OUTPUT
+
+===== Student Management System =====
+1. Add Student
+2. Display All Students
+3. Search Student by ID
+4. Exit
+Enter your choice: 1
+
+Enter Student ID: 101
+Enter Student Name: rayyan
+Enter marks for subject 1: 45
+Enter marks for subject 2: 67
+Enter marks for subject 3: 89
+Student record added successfully!
+
+===== Student Management System =====
+1. Add Student
+2. Display All Students
+3. Search Student by ID
+4. Exit
+Enter your choice:
